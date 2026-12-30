@@ -1,6 +1,6 @@
 {
   "name": "research-digest",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A web app that has an AI agent write a daily research digest on your topics, with sources",
   "license": "MIT",
   "type": "module",
