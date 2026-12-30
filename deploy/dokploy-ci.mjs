@@ -30,7 +30,7 @@ const open = (host) =>
     }).on("error", reject).end();
   });
 
-await send("/api/auth/sign-up/email", { email: "ci@example.com", password: randomUUID(), name: "CI", lastName: "CI" });
+await send("/api/auth/sign-up/email", { email: "ci@example.com", password: `Aa1!${randomUUID()}`, name: "CI", lastName: "CI" });
 const { environment } = await call("project.create", { name: "ci", description: "" });
 const file = (name) => readFileSync(new URL(`dokploy/${name}`, import.meta.url), "utf8");
 
