@@ -14,13 +14,13 @@ jobs:
       - uses: actions/checkout@v4
       - name: Start CapRover
         run: |
-          sudo systemctl stop nginx apache2 2>/dev/null || true
+          sudo ss -ltnp; sudo systemctl stop nginx apache2 haproxy lighttpd 2>/dev/null || true; sudo fuser -k 80/tcp 443/tcp || true
           sudo mkdir -p /captain/data
           echo '{"skipVerifyingDomains":"true"}' | sudo tee /captain/data/config-override.json
           docker run -d -p 80:80 -p 443:443 -p 3000:3000 -e ACCEPTED_TERMS=true -e MAIN_NODE_IP_ADDRESS=127.0.0.1 -e BY_PASS_PROXY_CHECK=TRUE -v /var/run/docker.sock:/var/run/docker.sock -v /captain:/captain caprover/caprover:1.17.0
           for i in $(seq 60); do curl -fs localhost:3000/checkhealth && break; sleep 5; done
           docker service ls
       - run: npm install --no-save yaml@2
-      - run: node deploy/caprover-test.mjs
+      - run: node deploy/caprover-ci.mjs
       - if: failure()
         run: docker service ls; docker service logs captain-captain --tail 60
