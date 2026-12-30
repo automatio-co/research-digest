@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Node: Railway, Render, Koyeb, Zeabur, DigitalOcean, Docker or your own machine.
 import { createServer } from "node:http";
 import { Readable } from "node:stream";

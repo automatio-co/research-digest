@@ -24,6 +24,12 @@ Every morning the app gives an [Automatio](https://automatio.ai) agent your list
 
 The daily run is at 06:00 UTC. A host that puts an idle server to sleep, such as Render's free plan, starts the digest when somebody next opens the page after that hour.
 
+Any machine with Node 20.6 or newer runs it with one command. Without a key it shows the demo at http://localhost:3000:
+
+```bash
+npx @automatio-ai/research-digest
+```
+
 ## Settings
 
 | Variable | |

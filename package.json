@@ -1,14 +1,36 @@
 {
-  "name": "research-digest",
-  "version": "1.1.0",
+  "name": "@automatio-ai/research-digest",
+  "version": "1.2.0",
   "description": "A web app that has an AI agent write a daily research digest on your topics, with sources",
   "license": "MIT",
   "type": "module",
-  "repository": { "type": "git", "url": "git+https://github.com/automatio-co/research-digest.git" },
-  "engines": { "node": ">=20" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/automatio-co/research-digest.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node server.js",
     "dev": "node --env-file=.env --watch server.js",
     "test": "node --test"
-  }
+  },
+  "author": "Automatio (https://automatio.ai)",
+  "homepage": "https://github.com/automatio-co/research-digest#readme",
+  "keywords": [
+    "automatio",
+    "ai-agent",
+    "research",
+    "digest",
+    "rss",
+    "self-hosted"
+  ],
+  "bin": {
+    "research-digest": "server.js"
+  },
+  "files": [
+    "server.js",
+    "src"
+  ]
 }
