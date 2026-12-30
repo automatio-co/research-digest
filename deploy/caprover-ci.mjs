@@ -25,7 +25,15 @@ const open = (app) =>
   });
 const wait = (seconds) => new Promise((done) => setTimeout(done, seconds * 1000));
 
-token = (await api("/login", { password: "captain42" })).token;
+// CapRover restarts itself once while it sets itself up.
+for (let i = 0; !token; i++) {
+  await wait(5);
+  try {
+    token = (await api("/login", { password: "captain42" })).token;
+  } catch (error) {
+    if (i > 40) throw error;
+  }
+}
 await api("/user/system/changerootdomain", { rootDomain: ROOT }).catch((error) => console.log(String(error)));
 const template = parse(readFileSync("deploy/caprover.yml", "utf8"));
 
