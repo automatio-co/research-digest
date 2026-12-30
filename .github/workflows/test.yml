@@ -17,10 +17,12 @@ jobs:
       - run: docker build -t research-digest .
       - name: The container answers
         run: |
-          docker run -d -p 3000:3000 -e APP_PASSWORD=made-up-password-1 --name app research-digest
+          docker run -d -p 3000:3000 research-digest
+          docker run -d -p 3001:3000 -e AUTOMATIO_API_KEY=made-up -e APP_PASSWORD=made-up-password-1 research-digest
           sleep 3
           curl -fsS localhost:3000/health
-          curl -fsS localhost:3000/ | grep -q Password
+          curl -fsS localhost:3000/ -o demo.html && grep -q "This is a demo" demo.html
+          curl -fsS localhost:3001/ -o login.html && grep -q Password login.html
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
