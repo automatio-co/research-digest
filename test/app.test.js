@@ -118,6 +118,40 @@ test("a form sent from another site is refused", async () => {
   assert.equal(api.started.length, 0);
 });
 
+test("without a key the app is a demo that starts nothing of its own", async () => {
+  const calls = [];
+  const api = fakeApi();
+  const fetcher = (url, init) => {
+    calls.push(init.headers.authorization);
+    return api.fetcher(url, init);
+  };
+  const app = createApp({ ...env, AUTOMATIO_API_KEY: "" }, { fetcher });
+  const send = (path, init) => app.fetch(new Request(ORIGIN + path, init));
+  const attempt = (key, topics, headers) => send("/try", { method: "POST", headers, body: new URLSearchParams({ key, topics }) });
+
+  const home = await (await send("/")).text();
+  assert.match(home, /This is a demo/);
+  assert.match(home, /James Webb/);
+  for (const [path, method] of [["/run", "POST"], ["/digest/job-1", "GET"], ["/feed.xml", "GET"], ["/login", "POST"]])
+    assert.equal((await send(path, { method })).status, 404);
+  assert.equal((await send("/cron")).status, 401);
+  assert.equal((await attempt("", "One")).status, 400);
+  assert.equal((await attempt("aut_made-up-key", " ")).status, 400);
+  assert.equal((await attempt("aut_made-up-key", "One", { "sec-fetch-site": "cross-site" })).status, 403);
+  assert.deepEqual(calls, []);
+
+  const tried = await attempt("aut_made-up-key", "One");
+  assert.equal(tried.headers.get("location"), "/digest/job-1");
+  const [cookie] = tried.headers.get("set-cookie").split(";");
+  assert.match(tried.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Lax/);
+  assert.match(await (await send("/digest/job-1", { headers: { cookie } })).text(), /reading and writing/);
+  assert.match(await (await send("/", { headers: { cookie } })).text(), /Your digests/);
+  assert.equal((await send("/digest/job-1")).status, 404);
+  assert.deepEqual([...new Set(calls)], ["Bearer aut_made-up-key"]);
+  const forgotten = await send("/forget", { method: "POST", headers: { cookie } });
+  assert.match(forgotten.headers.get("set-cookie"), /^key=;.*Max-Age=0/);
+});
+
 test("a refusal from Automatio is shown in its own words", async () => {
   const fetcher = async () => Response.json({ error: "No credits left.", remedy: { action: "Add credits." } }, { status: 402 });
   const app = createApp(env, { fetcher });

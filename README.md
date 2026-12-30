@@ -7,7 +7,7 @@ Every morning the app gives an [Automatio](https://automatio.ai) agent your list
 ![A digest with two topics, each with sources](docs/digest.png)
 
 - No database: the digests stay in your Automatio account, and the app finds them there.
-- No build step and no dependencies: about 300 lines of JavaScript that run on Node, Cloudflare Workers, Vercel, Netlify and Deno.
+- No build step and no dependencies: a few hundred lines of JavaScript that run on Node, Cloudflare Workers, Vercel, Netlify and Deno.
 - Behind a password, so nobody else spends your credits.
 
 ## Deploy
@@ -33,6 +33,8 @@ The daily run is at 06:00 UTC. A host that puts an idle server to sleep, such as
 | `TOPICS` | What to follow, separated by `;` or one per line. |
 | `CRON_SECRET` | Vercel only: a long random text. Vercel sends it with the daily call. |
 | `DIGEST_HOUR_UTC` | Node and Docker only: the hour of the daily run. Default `6`. |
+
+Without `AUTOMATIO_API_KEY` the app is a demo: it shows the saved digest in `src/demo.js` and starts nothing of its own. A visitor can try it with a key of their own, which stays in a cookie of their browser.
 
 A digest costs what the agent uses: more topics, more credits. Give the key a daily limit when you make it, and the app can never spend more than that.
 
