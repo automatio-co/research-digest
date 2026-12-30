@@ -22,6 +22,8 @@ Every morning the app gives an [Automatio](https://automatio.ai) agent your list
 | Deno Deploy | entry point `deno.js` | `Deno.cron` in `deno.js` |
 | Docker | `docker build -t research-digest . && docker run -p 3000:3000 --env-file .env research-digest` | in `server.js` |
 
+CapRover: in the one-click apps choose **>> TEMPLATE <<** and paste [deploy/caprover.yml](deploy/caprover.yml). It needs CapRover 1.17 or newer.
+
 The daily run is at 06:00 UTC. A host that puts an idle server to sleep, such as Render's free plan, starts the digest when somebody next opens the page after that hour.
 
 Any machine with Node 20.6 or newer runs it with one command. Without a key it shows the demo at http://localhost:3000:
