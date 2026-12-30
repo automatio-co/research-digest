@@ -1,0 +1,25 @@
+# Imports deploy/dokploy into a fresh Dokploy and opens the app through its proxy.
+name: dokploy
+on:
+  push:
+    paths: ["deploy/dokploy*", "deploy/dokploy/**", .github/workflows/dokploy.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Dokploy
+        run: |
+          sudo systemctl stop nginx apache2 haproxy lighttpd 2>/dev/null || true
+          sudo fuser -k 80/tcp 443/tcp 3000/tcp || true
+          sleep 2
+          curl -fsSL https://dokploy.com/install.sh -o install.sh
+          sudo ADVERTISE_ADDR="$(hostname -I | awk '{print $1}')" bash install.sh
+          for i in $(seq 60); do curl -fsS -o /dev/null localhost:3000/register && break; sleep 5; done
+      - run: node deploy/dokploy-ci.mjs
+      - if: failure()
+        run: sudo docker service ls; sudo docker ps -a; sudo docker service logs dokploy --tail 60
