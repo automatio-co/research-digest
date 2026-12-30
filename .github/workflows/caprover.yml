@@ -2,7 +2,7 @@
 name: caprover
 on:
   push:
-    paths: [deploy/caprover.yml, .github/workflows/caprover.yml]
+    paths: ["deploy/caprover*", .github/workflows/caprover.yml]
   workflow_dispatch:
 permissions:
   contents: read
