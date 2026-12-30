@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: research-digest
+    runtime: node
+    plan: free
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: AUTOMATIO_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: TOPICS
+        sync: false

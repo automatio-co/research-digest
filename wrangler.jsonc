@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "research-digest",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // Every day at 06:00 UTC
+  "triggers": { "crons": ["0 6 * * *"] },
+  "vars": { "TOPICS": "New releases of open source AI models\nChanges to EU rules on AI" },
+  "secrets": { "required": ["AUTOMATIO_API_KEY", "APP_PASSWORD"] }
+}

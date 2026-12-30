@@ -1,0 +1,7 @@
+[build]
+  publish = "public"
+
+[template.environment]
+  AUTOMATIO_API_KEY = "Your Automatio API key, with agent runs switched on"
+  APP_PASSWORD = "A password of your own, at least 12 characters"
+  TOPICS = "Your topics, separated by ;"
