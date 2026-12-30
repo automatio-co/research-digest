@@ -4,6 +4,8 @@ A small web app that has an AI agent write you a daily digest on the topics you 
 
 Every morning the app gives an [Automatio](https://automatio.ai) agent your list of topics. The agent searches the web, reads the pages, and writes what is new. You read it on a private page or in your RSS reader.
 
+![A digest with two topics, each with sources](docs/digest.png)
+
 - No database: the digests stay in your Automatio account, and the app finds them there.
 - No build step and no dependencies: about 300 lines of JavaScript that run on Node, Cloudflare Workers, Vercel, Netlify and Deno.
 - Behind a password, so nobody else spends your credits.
