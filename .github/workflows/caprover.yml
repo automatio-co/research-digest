@@ -18,7 +18,7 @@ jobs:
           sudo mkdir -p /captain/data
           echo '{"skipVerifyingDomains":"true"}' | sudo tee /captain/data/config-override.json
           docker run -d -p 80:80 -p 443:443 -p 3000:3000 -e ACCEPTED_TERMS=true -e MAIN_NODE_IP_ADDRESS=127.0.0.1 -e BY_PASS_PROXY_CHECK=TRUE -v /var/run/docker.sock:/var/run/docker.sock -v /captain:/captain caprover/caprover:1.17.0
-          for i in $(seq 60); do curl -fs localhost:3000/checkhealth && break; sleep 5; done
+          for i in $(seq 60); do docker service ls 2>/dev/null | grep -qE "captain-captain .* 1/1" && curl -fs localhost:3000/checkhealth && break; sleep 5; done
           docker service ls
       - run: npm install --no-save yaml@2
       - run: node deploy/caprover-ci.mjs

@@ -23,6 +23,11 @@ jobs:
           curl -fsS localhost:3000/health
           curl -fsS localhost:3000/ -o demo.html && grep -q "This is a demo" demo.html
           curl -fsS localhost:3001/ -o login.html && grep -q Password login.html
+      - name: The published package runs in the plain Node image
+        run: |
+          docker run -d -p 3002:3000 -e PORT=3000 node:24.24.0-alpine sh -c "npx --yes @automatio-ai/research-digest@1.2.0"
+          sleep 15
+          curl -fsS localhost:3002/ -o demo.html && grep -q "This is a demo" demo.html
       - uses: denoland/setup-deno@v2
         with:
           deno-version: v2.x
