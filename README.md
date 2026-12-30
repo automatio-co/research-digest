@@ -17,7 +17,7 @@ Every morning the app gives an [Automatio](https://automatio.ai) agent your list
 | Vercel | [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fautomatio-co%2Fresearch-digest&env=AUTOMATIO_API_KEY,APP_PASSWORD,TOPICS,CRON_SECRET&envDescription=Your%20Automatio%20key%2C%20a%20password%20of%2012%20characters%20or%20more%2C%20your%20topics%20separated%20by%20%3B%20and%20a%20random%20secret%20for%20the%20daily%20run&envLink=https%3A%2F%2Fgithub.com%2Fautomatio-co%2Fresearch-digest%23settings) | `vercel.json` |
 | Netlify | [![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/automatio-co/research-digest) | `netlify/functions/daily.mjs` |
 | Cloudflare Workers | [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/automatio-co/research-digest) | `wrangler.jsonc` |
-| Railway | [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/9-AmuZ) | in `server.js` |
+| Railway | [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/research-digest-by-automatio) | in `server.js` |
 | Render | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/automatio-co/research-digest) | in `server.js`, see the note |
 | DigitalOcean | [![Deploy to DigitalOcean](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/automatio-co/research-digest/tree/main) | in `server.js` |
 | Deno Deploy | entry point `deno.js` | `Deno.cron` in `deno.js` |
