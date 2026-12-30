@@ -36,16 +36,14 @@ for (let i = 0; !token; i++) {
 }
 await api("/user/system/changerootdomain", { rootDomain: ROOT }).catch((error) => console.log(String(error)));
 const template = parse(readFileSync("deploy/caprover.yml", "utf8"));
+// CapRover's dashboard adds these two to every template.
+template.caproverOneClickApp.variables.push({ id: "$$cap_appname" }, { id: "$$cap_root_domain" });
 
 async function deploy(app, given, expected) {
-  const values = [
-    { key: "$$cap_appname", value: app },
-    { key: "$$cap_root_domain", value: ROOT },
-    ...template.caproverOneClickApp.variables.map((v) => ({
-      key: v.id,
-      value: given[v.id] ?? String(v.defaultValue ?? "").replace(/\$\$cap_gen_random_hex\(\d+\)/, "0123456789abcdef"),
-    })),
-  ];
+  const values = template.caproverOneClickApp.variables.map((v) => ({
+    key: v.id,
+    value: { "$$cap_appname": app, "$$cap_root_domain": ROOT, ...given }[v.id] ?? String(v.defaultValue ?? "").replace(/\$\$cap_gen_random_hex\(\d+\)/, "0123456789abcdef"),
+  }));
   const { jobId } = await api("/user/oneclick/deploy", { template, values, templateName: "research-digest" });
   for (let i = 0; i < 60; i++) {
     const state = await api(`/user/oneclick/deploy/progress?jobId=${jobId}`);
@@ -65,4 +63,4 @@ async function deploy(app, given, expected) {
   throw new Error(`${app}: ${page.status} ${page.text.slice(0, 500)}`);
 }
 await deploy("demo", {}, "This is a demo");
-await deploy("mine", { $$cap_api_key: "made-up" }, "Password");
+await deploy("mine", { "$$cap_api_key": "made-up" }, "Password");
