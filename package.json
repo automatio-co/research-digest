@@ -1,6 +1,6 @@
 {
   "name": "@automatio-ai/research-digest",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A web app that has an AI agent write a daily research digest on your topics, with sources",
   "license": "MIT",
   "type": "module",
@@ -17,7 +17,7 @@
     "test": "node --test"
   },
   "author": "Automatio (https://automatio.ai)",
-  "homepage": "https://github.com/automatio-co/research-digest#readme",
+  "homepage": "https://automatio.ai/docs/integrations/plugins",
   "keywords": [
     "automatio",
     "ai-agent",
